@@ -25,6 +25,17 @@ Logs land in `$XDG_CACHE_HOME/ubuntu-setup/install-<timestamp>.log`.
 Resume state lives in `$XDG_CACHE_HOME/ubuntu-setup/done/<step>` —
 `rm` an entry to force that step to run again under `--resume`.
 
+## Checks
+
+| Mode | Checks |
+|---|---|
+| `--dry-run` | `PKGS_<step>` resolve in this release's apt archive, `SNAPS_<step>` exist, `URLS_<step>` respond, `DEPS_<step>` are selected or already verified |
+| `--verify` | `PKGS_<step>` are installed, then `verify_<step>` if defined |
+| real run | `--verify`'s checks after each step. A step that fails them isn't marked done, and the run carries on and exits 1. |
+
+Both check-only modes cover every step unless `--only`/`--skip` narrows them, and exit 1 on any failure.
+A new step gets checked by adding its arrays and an optional `verify_<step>` next to it in `install.sh`.
+
 ## Pinned versions
 
 Override via env vars:
